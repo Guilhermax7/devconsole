@@ -1,0 +1,17 @@
+.github/
+docs/
+supabase/
+scripts/
+*.md
+VALIDATION*.json
+BUILD-MANIFEST.json
+.env.example
+.editorconfig
+.gitignore
+
+api/infra-supabase.js
+api/infra-vercel.js
+wrangler.jsonc
+.assetsignore
+dist/
+tests/

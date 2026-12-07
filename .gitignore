@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local metadata
+.vercel/
+
+# Logs / runtime
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage / temp
+coverage/
+.tmp/
+tmp/
+.cache/
+.DS_Store
+Thumbs.db
+
+# Local QA captures not committed intentionally
+qa-local/
+dist/
+.wrangler/
+
+# Security: all environment files and local credentials are private.
+.env*
+!.env.example
+!.env.local.example
+!.env.*.example
+.dev.vars*
+*.key
+*.p12
+*.pfx
+*.jks
+credentials.json
+service-account*.json
+gitleaks-report.*
+
+# Supabase recovery artifacts — NEVER commit database dumps, user data or storage exports
+/backups/
+/backup-exports/
+/supabase-backups/
+*.dump
+*.backup
+/roles.sql
+/schema.sql
+/data.sql
+/history_schema.sql
+/history_data.sql
+
+# Inventários locais de arquivos e manifestos podem conter nomes sensíveis
+**/storage-inventory.json
+**/storage-backup-manifest.json
+**/backup-manifest.json

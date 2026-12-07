@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Sra Luck · Dev Console · Infraestrutura</title><script src="assets/dev-console-icons.js"></script><link href="assets/dev-console.css" rel="stylesheet"/></head><body>
+<div class="dc-app"><aside class="dc-side"><div class="dc-brand"><div class="dc-brandmark"><i data-lucide="wrench"></i></div><div><div class="dc-brand-title">Sra Luck</div><div class="dc-brand-sub">Dev Console</div></div></div><nav class="dc-nav" aria-label="Navegação principal"><a href="atividade.html"><i data-lucide="activity"></i>Atividade<span class="nav-badge" id="navBadge-atividade" style="display:none"></span></a><a href="problemas.html"><i data-lucide="wrench"></i>Central de Problemas<span class="nav-badge" id="navBadge-problemas" style="display:none"></span></a><a href="sistema.html"><i data-lucide="heart-pulse"></i>Admin Sra Luck<span class="nav-badge" id="navBadge-sistema" style="display:none"></span></a><a href="integracoes.html"><i data-lucide="workflow"></i>Integrações<span class="nav-badge" id="navBadge-integracoes" style="display:none"></span></a><a class="active" href="infraestrutura.html"><i data-lucide="server"></i>Infraestrutura<span class="nav-badge" id="navBadge-infraestrutura" style="display:none"></span></a><details class="dc-nav-more"><summary><i data-lucide="layers"></i>Mais ferramentas<span class="dc-nav-more-dot"></span></summary><a href="visao-geral.html"><i data-lucide="layout-dashboard"></i>Visão Geral<span class="nav-badge" id="navBadge-visao-geral" style="display:none"></span></a><a href="mapa-ecossistema.html"><i data-lucide="orbit"></i>Mapa do Ecossistema<span class="nav-badge" id="navBadge-mapa" style="display:none"></span></a><a href="incidentes.html"><i data-lucide="siren"></i>Central de Incidentes<span class="nav-badge" id="navBadge-incidentes" style="display:none"></span></a><a href="notificacoes.html"><i data-lucide="bell"></i>Notificações<span class="nav-badge" id="navBadge-notificacoes" style="display:none"></span></a><a href="pendencias.html"><i data-lucide="inbox"></i>Pendências de integração<span class="nav-badge" id="navBadge-pendencias" style="display:none"></span></a><a href="agentes.html"><i data-lucide="bot"></i>Agentes<span class="nav-badge" id="navBadge-agentes" style="display:none"></span></a><a href="engenharia.html"><i data-lucide="git-branch"></i>Engenharia<span class="nav-badge" id="navBadge-engenharia" style="display:none"></span></a><a href="dev-acessos.html"><i data-lucide="shield-check"></i>Acessos<span class="nav-badge" id="navBadge-dev-acessos" style="display:none"></span></a><a href="conexoes.html"><i data-lucide="plug-zap"></i>Conexões<span class="nav-badge" id="navBadge-conexoes" style="display:none"></span></a><a href="bi.html"><i data-lucide="bar-chart-3"></i>Power BI<span class="nav-badge" id="navBadge-bi" style="display:none"></span></a></details></nav><div class="dc-env"><div class="dc-env-row"><span class="dc-dot"></span><div><small>Objetivo</small><strong>Manutenção</strong></div></div><div class="dc-env-foot">Monitorar · diagnosticar · corrigir<br/>Detalhes técnicos só quando necessários.</div></div></aside>
+<main class="dc-main"><header class="dc-top"><div class="dc-search"><i data-lucide="search"></i><input id="dcSearch" placeholder="Buscar módulo, incidente ou ferramenta…"/><span class="dc-kbd">⌘ K</span></div><div class="dc-user"><button class="dc-icon-btn" id="dcHelp" title="Ajuda"><i data-lucide="circle-help"></i></button><button class="dc-icon-btn" onclick="DC.openApiInspector()" title="Inspector de API"><i data-lucide="network"></i></button><button class="dc-btn" id="dcLogin"><i data-lucide="log-out"></i> Sair</button><div class="dc-avatar" id="dcAvatar">DV</div><div class="dc-usercopy"><b id="dcUserName">Dev Console</b><br/><span id="dcUserRole">validando sessão…</span></div></div></header>
+<div class="dc-content"><div class="dc-alertbar" id="dcBanner"></div>
+<div class="dc-head"><div><h1>Infraestrutura</h1><p>Mostra primeiro o que precisa de ação. Métricas técnicas ficam em segundo plano.</p></div><div class="dc-head-meta"><span id="dcNow"></span><br/><span class="dc-live" id="dcTopStatus">Carregando…</span></div></div>
+
+<div class="dc-summarybar">
+ <div class="dc-summaryitem primary"><div class="ico"><i data-lucide="shield-check"></i></div><div><small>Estado geral</small><b id="infraOverall">Verificando…</b><div class="sub" id="overallHelp">Analisando serviços</div></div></div>
+ <div class="dc-summaryitem"><div class="ico"><i data-lucide="triangle-alert"></i></div><div><small>Problemas agora</small><b id="problemCount">—</b><div class="sub">somente o que exige atenção</div></div></div>
+ <div class="dc-summaryitem"><div class="ico"><i data-lucide="plug-zap"></i></div><div><small>Serviços conectados</small><b id="connectedCount">—</b><div class="sub">de 8 fontes principais</div></div></div>
+ <div class="dc-summaryitem"><div class="ico"><i data-lucide="clock-3"></i></div><div><small>Última leitura</small><b id="lastCheck">—</b><div class="sub">Guardian</div></div></div>
+</div>
+
+<section class="dc-card dc-section dc-action-zone">
+ <div class="dc-section-head"><div class="dc-title"><i data-lucide="wrench"></i><div><h2>O que precisa da sua atenção</h2><p>Sem jargão: problema, impacto e próximo passo.</p></div></div><div class="dc-toolbar"><button class="dc-btn primary" id="scanBtn"><i data-lucide="scan-line"></i>Verificar agora</button><a class="dc-btn" href="conexoes.html">Testar conexões</a></div></div>
+ <div id="attentionList" class="dc-action-list"></div>
+</section>
+
+<div class="dc-maint-grid">
+ <section class="dc-card dc-section"><div class="dc-section-head"><div class="dc-title"><i data-lucide="heart-pulse"></i><div><h2>Saúde dos serviços</h2><p>Você só precisa olhar para “Atenção” ou “Falha”.</p></div></div><button class="dc-btn" id="refreshBtn">Atualizar</button></div><div id="services" class="dc-service-list"></div></section>
+ <section class="dc-card dc-section"><div class="dc-section-head"><div class="dc-title"><i data-lucide="list-checks"></i><div><h2>O que fazer agora</h2><p>Próxima ação sugerida pelo estado atual.</p></div></div></div><div id="nextAction" class="dc-next-action"></div></section>
+</div>
+
+<section class="dc-card dc-section" id="memorySection">
+ <div class="dc-section-head"><div class="dc-title"><i data-lucide="gauge"></i><div><h2>Memória e recursos</h2><p>Passe o mouse nos gráficos para ver cada leitura. Cada varredura do Guardian registra um ponto.</p></div></div><div class="dc-toolbar"><div class="dc-filter-chips" id="memRange"><button data-h="1">1h</button><button data-h="6">6h</button><button data-h="24" class="active">24h</button><button data-h="168">7 dias</button><button data-h="720">30 dias</button></div><button class="dc-btn" id="collectPointBtn">Coletar ponto agora</button></div></div>
+ <div class="dc-mem-grid" id="memGrid"><div class="dc-empty">Carregando gráficos…</div></div>
+</section>
+
+<details class="dc-card dc-section dc-tech-details">
+ <summary><span><i data-lucide="binary"></i> Detalhes técnicos</span><small>RAM, swap, disco, CPU, runtime e métricas brutas</small></summary>
+ <div id="technicalGrid" class="dc-table-wrap" style="margin-top:10px"></div>
+</details>
+</div></main></div>
+
+<script src="assets/dev-console-core.js"></script><script src="assets/dev-console-charts.js"></script><script>
+let I={},visibleIssues=[],memHours=24;
+
+const LINKS={
+ supabase:'https://supabase.com/dashboard/project/sbohknqapprimtspczio',
+ dev_supabase:'https://supabase.com/dashboard/project/grjjatjnbcxksvftoqiv',
+ cloudflare:'https://dash.cloudflare.com/',
+ vercel:'https://vercel.com/guidoka7/sra-luck-dev-console',
+ dev_runtime:'https://vercel.com/guidoka7/sra-luck-dev-console',
+ api:'https://sra-luck-react.vercel.app',
+ storage:'https://supabase.com/dashboard/project/sbohknqapprimtspczio',
+ backups:'https://supabase.com/dashboard/project/sbohknqapprimtspczio',
+ guardian:'https://vercel.com/guidoka7/sra-luck-dev-console'
+};
+
+function pct(v){return v==null?'—':Number(v).toFixed(1)+'%'}
+function num(v){return v==null?'—':String(v)}
+function mb(v){return v==null?'—':(Number(v)/1024/1024).toFixed(0)+' MB'}
+function stateOf(p){if(!p||p.configured===false)return['Não conectado','warn'];if(p.status==='critical'||p.status==='down')return['Falha','bad'];if(p.status==='warning'||p.status==='degraded')return['Atenção','warn'];if(p.ok)return['OK','ok'];return['Falha','bad']}
+function sourceName(s){return s==='supabase'?'Supabase Sra Luck':s==='dev_supabase'?'Supabase Dev Console':s==='cloudflare'?'Cloudflare Worker':s==='vercel'?'Vercel':s==='dev_runtime'?'Runtime Dev Console':s==='storage'?'Storage Sra Luck':s==='backups'?'Backup do Supabase':s==='guardian'?'Infrastructure Guardian':'Infraestrutura'}
+function sourceLink(s){return LINKS[s]||LINKS.vercel}
+function severityLabel(s){return s.state==='critical'?'Crítico':'Atenção'}
+function currentValue(s){return s.value==null?'Sem leitura':Number(s.value).toFixed(1)+(s.unit||'')}
+
+function explainSignal(s){
+ const key=s.key;
+ const scope=s.source==='dev_supabase'?'Banco do Dev Console':'Banco principal';
+ if(key==='swap_usage_percent')return{title:scope+' com swap elevada',meaning:'Swap é uma área do disco usada como apoio à memória. Ela pode continuar ocupada mesmo quando a RAM já voltou ao normal.',impact:'Sozinha, swap ocupada não significa pane. O risco aumenta quando ela sobe junto com RAM alta, lentidão ou OOM.',next:'Acompanhar RAM e OOM. Evitar reiniciar o banco apenas por causa do percentual de swap.'};
+ if(key==='disk_usage_percent')return{title:scope+' com espaço de disco alto',meaning:'O banco está consumindo uma parcela relevante do espaço disponível.',impact:'Se continuar crescendo, pode afetar gravações, manutenção e estabilidade.',next:'Revisar crescimento de tabelas/arquivos e capacidade antes de chegar à faixa crítica.'};
+ if(key==='memory_usage_percent')return{title:scope+' com RAM alta',meaning:'O banco está usando muita memória neste momento.',impact:'Pode aumentar latência e pressionar o sistema para usar swap.',next:'Revisar carga, queries e conexões antes de considerar aumento de capacidade.'};
+ if(key==='cpu_usage_percent')return{title:scope+' com CPU alta',meaning:'O banco está trabalhando perto do limite de processamento.',impact:'Consultas e operações podem ficar mais lentas.',next:'Verificar queries pesadas, picos de acesso e tarefas concorrentes.'};
+ if(key==='oom_kills_delta')return{title:scope+' ficou sem memória',meaning:'O sistema operacional encerrou processo por falta de memória.',impact:'Pode provocar falhas e reinícios.',next:'Tratar como prioridade: revisar consumo, queries e capacidade do projeto.'};
+ if(key==='postgres_restarts_delta')return{title:'Postgres reiniciou',meaning:'O processo principal do banco registrou reinício.',impact:'Pode interromper conexões e operações em andamento.',next:'Revisar logs do Supabase e eventos próximos ao horário do reinício.'};
+ if(key==='worker_memory_p99_percent')return{title:'Worker perto do limite de memória',meaning:'As requisições mais pesadas do Worker estão consumindo muita memória.',impact:'Pode gerar falhas em rotas pesadas.',next:'Abrir Cloudflare e revisar as rotas com maior consumo antes de alterar limites.'};
+ if(key==='worker_error_rate_percent')return{title:'Worker com taxa de erro alta',meaning:'Uma parcela das requisições recentes terminou em erro.',impact:'Pode afetar Admin, App da Cliente ou integrações.',next:'Abrir logs e localizar as rotas/erros antes de qualquer correção.'};
+ if(key==='rss_usage_percent')return{title:'Dev Console com memória alta',meaning:'O processo do próprio painel está consumindo muita memória.',impact:'Pode causar lentidão ou reinício da função.',next:'Revisar execução do Guardian e payloads carregados no painel.'};
+ if(key==='storage_unavailable')return{title:'Storage crítico com problema',meaning:'Um bucket usado por carnês, comprovantes, fotos ou vouchers está ausente, inacessível ou com privacidade incorreta.',impact:'Uploads e abertura de arquivos podem falhar mesmo com o banco funcionando normalmente.',next:'Abrir os detalhes do Storage, identificar o bucket afetado e corrigir existência, acesso ou privacidade antes de testar novamente.'};
+ if(key==='backup_age_hours')return{title:'Backup do banco está atrasado',meaning:'O backup mais recente identificado pelo Supabase ficou mais velho que a janela esperada.',impact:'A capacidade de recuperação do banco pode estar abaixo do esperado.',next:'Abrir o projeto no Supabase e conferir Backups antes de fazer qualquer alteração no banco.'};
+ if(key==='guardian_age_hours')return{title:'Guardian parou de coletar',meaning:'O painel ficou tempo demais sem registrar uma nova coleta automática.',impact:'Falhas podem acontecer sem aparecer no histórico do Dev Console.',next:'Verificar o Cron da Vercel e executar uma leitura manual para confirmar que a coleta voltou.'};
+ return{title:s.label||'Sinal fora do normal',meaning:'O Guardian detectou uma leitura fora da faixa esperada.',impact:'Precisa ser analisado antes de alterar infraestrutura.',next:'Abrir os detalhes do provedor e verificar novamente após a análise.'};
+}
+
+function issueHtml(s,i){
+ const c=explainSignal(s),tone=s.state==='critical'?'bad':'warn';
+ return '<div class="dc-action-issue '+tone+'"><div class="dc-action-level">'+DC.chip(severityLabel(s),tone)+'</div><div class="dc-action-copy"><strong>'+DC.esc(c.title)+'</strong><p>'+DC.esc(c.meaning)+'</p><div class="dc-action-impact"><b>Impacto:</b> '+DC.esc(c.impact)+'</div></div><div class="dc-action-side"><b>'+DC.esc(currentValue(s))+'</b><button class="dc-btn primary" onclick="openIssue('+i+')">Resolver</button></div></div>';
+}
+
+function serviceRow(key,icon,name,desc,p,metricText){
+ const st=stateOf(p),bad=st[1]!=='ok';
+ return '<div class="dc-service-row"><div class="dc-domain-icon"><i data-lucide="'+icon+'"></i></div><div><strong>'+DC.esc(name)+'</strong><p>'+DC.esc(desc)+'</p></div><div class="dc-service-metric">'+DC.esc(metricText||'')+'</div>'+DC.chip(st[0],st[1])+'<button class="dc-btn" onclick="openService(\''+key+'\')">'+(bad?'Corrigir':'Detalhes')+'</button></div>';
+}
+
+function providerFor(key){
+ const p=I.providers||{};
+ if(key==='api')return{configured:true,ok:Boolean(I.health&&I.health.ok&&I.ready&&I.ready.ok),status:I.health&&I.health.ok&&I.ready&&I.ready.ok?'healthy':'down'};
+ return p[key]||null;
+}
+
+function openIssue(i){
+ const s=visibleIssues[i];if(!s)return;
+ const c=explainSignal(s);
+ const provider=sourceName(s.source);
+ const body='<div class="dc-resolution-summary"><div class="dc-resolution-value"><small>Leitura atual</small><b>'+DC.esc(currentValue(s))+'</b></div><div class="dc-resolution-value"><small>Atenção a partir de</small><b>'+DC.esc(String(s.warn)+(s.unit||''))+'</b></div><div class="dc-resolution-value"><small>Crítico a partir de</small><b>'+DC.esc(String(s.crit)+(s.unit||''))+'</b></div></div>'+
+ '<div class="dc-resolution-step"><small>O que significa</small><p>'+DC.esc(c.meaning)+'</p></div>'+
+ '<div class="dc-resolution-step"><small>Impacto</small><p>'+DC.esc(c.impact)+'</p></div>'+
+ '<div class="dc-resolution-step emphasis"><small>Próximo passo seguro</small><p>'+DC.esc(c.next)+'</p></div>'+
+ '<div class="dc-note">Ações destrutivas como reiniciar banco, apagar dados ou alterar capacidade não são executadas automaticamente pelo painel.</div>';
+ const footer='<button class="dc-btn primary" onclick="runGuardianFromDrawer()">Verificar novamente</button><a class="dc-btn" target="_blank" rel="noopener" href="'+sourceLink(s.source)+'">Abrir '+DC.esc(provider)+'</a>';
+ DC.openDrawer(c.title,body,{footer:footer});
+}
+
+function openService(key){
+ const x=providerFor(key),st=stateOf(x);
+ let rows='';
+ const add=(a,b)=>{rows+='<div class="dc-row" style="grid-template-columns:1fr auto"><span>'+DC.esc(a)+'</span><b>'+DC.esc(String(b==null?'—':b))+'</b></div>'};
+ if(key==='api'){add('Health',I.health&&I.health.ok?'OK':'Falha');add('Ready',I.ready&&I.ready.ok?'OK':'Falha');add('Latência',I.ready&&I.ready.ms!=null?I.ready.ms+' ms':'—')}
+ else if(key==='supabase'||key==='devSupabase'){const m=x&&x.metrics||{};add('RAM',pct(m.memory&&m.memory.usagePercent));add('Swap',pct(m.swap&&m.swap.usagePercent));add('Disco',pct(m.disk&&m.disk.usagePercent));add('CPU',pct(m.rates&&m.rates.cpuUsagePercent));add('OOM',num(m.oomKills));add('Reinícios Postgres',num(m.postgresRestarts));if(key==='devSupabase')add('REST',x.database&&x.database.latencyMs!=null?x.database.latencyMs+' ms':'—')}
+ else if(key==='cloudflare'){const m=x&&x.metrics||{};add('Requests · 15m',num(m.requests));add('Erros · 15m',num(m.errors));add('Memória P99',pct(m.memoryP99Percent));add('CPU P99',m.cpuTimeP99Us!=null?(m.cpuTimeP99Us/1000).toFixed(1)+' ms':'—')}
+ else if(key==='vercel'){add('Último deploy',x&&x.latest&&(x.latest.readyState||x.latest.state)||'—');add('API Vercel',x&&x.latencyMs!=null?x.latencyMs+' ms':'—');add('Projeto',x&&x.projectId||'—')}
+ else if(key==='runtime'){const m=x&&x.metrics||{};add('RSS',mb(m.rssBytes));add('Heap usado',mb(m.heapUsedBytes));add('Heap',pct(m.heapUsagePercent));add('Região',m.region||'—');add('Node',m.nodeVersion||'—')}
+ else if(key==='storage'){add('Buckets encontrados',x&&x.totalBuckets!=null?x.totalBuckets:'—');for(const c of (x&&x.checks||[])){add(c.id,(c.existe&&c.acessivel&&c.privado===true)?'OK':c.detalhe||'Revisar')}}
+ else if(key==='backups'){add('Último backup',x&&x.latestAt?new Date(x.latestAt).toLocaleString('pt-BR'):'—');add('Idade',x&&x.ageHours!=null?x.ageHours.toFixed(1)+' h':'—');add('Backups retornados',x&&x.count!=null?x.count:'—')}
+ else if(key==='guardian'){add('Última coleta',x&&x.lastRunAt?new Date(x.lastRunAt).toLocaleString('pt-BR'):'—');add('Tempo desde coleta',x&&x.ageHours!=null?x.ageHours.toFixed(1)+' h':'—');add('Última fonte',x&&x.lastSource||'—')}
+ const msg=x&&x.message?'<div class="dc-note" style="margin-top:10px">'+DC.esc(x.message)+'</div>':'';
+ const src=key==='devSupabase'?'dev_supabase':key;
+ const footer='<button class="dc-btn primary" onclick="runGuardianFromDrawer()">Verificar novamente</button><a class="dc-btn" target="_blank" rel="noopener" href="'+sourceLink(src)+'">Abrir provedor</a>';
+ DC.openDrawer((key==='api'?'API Sra Luck':sourceName(src))+' · '+st[0],'<div class="dc-list">'+rows+'</div>'+msg,{footer:footer});
+}
+
+function renderTechnical(p,sra,dev,cf,ve,rt){
+ const rows=[
+  ['Supabase Sra Luck',pct(sra&&sra.metrics&&sra.metrics.memory&&sra.metrics.memory.usagePercent),pct(sra&&sra.metrics&&sra.metrics.swap&&sra.metrics.swap.usagePercent),pct(sra&&sra.metrics&&sra.metrics.disk&&sra.metrics.disk.usagePercent),pct(sra&&sra.metrics&&sra.metrics.rates&&sra.metrics.rates.cpuUsagePercent)],
+  ['Supabase Dev',pct(dev&&dev.metrics&&dev.metrics.memory&&dev.metrics.memory.usagePercent),pct(dev&&dev.metrics&&dev.metrics.swap&&dev.metrics.swap.usagePercent),pct(dev&&dev.metrics&&dev.metrics.disk&&dev.metrics.disk.usagePercent),pct(dev&&dev.metrics&&dev.metrics.rates&&dev.metrics.rates.cpuUsagePercent)],
+  ['Cloudflare','P99 '+pct(cf&&cf.metrics&&cf.metrics.memoryP99Percent),'Erros '+num(cf&&cf.metrics&&cf.metrics.errors),'Req '+num(cf&&cf.metrics&&cf.metrics.requests),'CPU '+(cf&&cf.metrics&&cf.metrics.cpuTimeP99Us!=null?(cf.metrics.cpuTimeP99Us/1000).toFixed(1)+' ms':'—')],
+  ['Vercel',ve&&ve.latest&&(ve.latest.readyState||ve.latest.state)||'—',ve&&ve.latencyMs!=null?ve.latencyMs+' ms':'—','—','—'],
+  ['Runtime',mb(rt&&rt.metrics&&rt.metrics.rssBytes),pct(rt&&rt.metrics&&rt.metrics.heapUsagePercent),rt&&rt.metrics&&rt.metrics.nodeVersion||'—',rt&&rt.metrics&&rt.metrics.region||'—']
+ ];
+ DC.$('technicalGrid').innerHTML='<table class="dc-compact-table"><thead><tr><th>Fonte</th><th>RAM/estado</th><th>Swap/erros</th><th>Disco/requests</th><th>CPU/runtime</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td'+(i===0?' class="dc-tech-source"':'')+'>'+DC.esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+
+const MEM_COLORS=['#3987e5','#d95926','#199e70','#c98500'];
+const MEM_CHARTS=[
+ {id:'sraDb',titulo:'Banco do Sra Luck',sub:'Supabase · RAM, swap, CPU e disco',logo:'supabase',warn:85,crit:92,series:[['supabase:memory_usage_percent','RAM'],['supabase:swap_usage_percent','Swap'],['supabase:cpu_usage_percent','CPU'],['supabase:disk_usage_percent','Disco']],refs:[{v:85,label:'alerta RAM 85%'}]},
+ {id:'devDb',titulo:'Banco do Dev Console',sub:'Supabase · RAM, swap, CPU e disco',logo:'supabase',warn:85,crit:92,series:[['dev_supabase:memory_usage_percent','RAM'],['dev_supabase:swap_usage_percent','Swap'],['dev_supabase:cpu_usage_percent','CPU'],['dev_supabase:disk_usage_percent','Disco']],refs:[{v:85,label:'alerta RAM 85%'}]},
+ {id:'worker',titulo:'Servidor do Sra Luck',sub:'Cloudflare Worker · memória P99 do limite de 128 MB',logo:'cloudflare',warn:75,crit:90,series:[['cloudflare:worker_memory_p99_percent','Memória P99']],refs:[{v:75,label:'alerta 75%'},{v:90,label:'crítico 90%',tone:'bad'}]},
+ {id:'runtime',titulo:'Função do Dev Console',sub:'Vercel · memória da função (RSS)',logo:'vercel',warn:75,crit:90,series:[['dev_runtime:rss_usage_percent','Memória (RSS)']],refs:[{v:75,label:'alerta 75%'}],vercel:true},
+];
+async function loadMemory(){const grid=DC.$('memGrid');grid.style.opacity=grid.children.length>1?'.55':'1';const keys=MEM_CHARTS.flatMap(c=>c.series.map(s=>s[0]));const r=await DC.api('/api/infra-history?series='+encodeURIComponent(keys.join(','))+'&hours='+memHours);grid.style.opacity='1';if(!r.ok){grid.innerHTML='<div class="dc-warn-box">'+DC.esc(r.error||'Não foi possível carregar o histórico de memória.')+'</div>';return}const data=r.data.series||{};const to=Date.now(),from=to-memHours*3600000;grid.innerHTML='';for(const c of MEM_CHARTS){const card=document.createElement('div');card.className='dc-mem-card';const head=document.createElement('div');head.className='dc-mem-card-head';head.innerHTML='<img src="assets/logos/'+c.logo+'.svg" alt=""/><div><strong></strong><small></small></div><span></span>';head.querySelector('strong').textContent=c.titulo;head.querySelector('small').textContent=c.sub;card.appendChild(head);const chart=document.createElement('div');card.appendChild(chart);grid.appendChild(card);const series=c.series.map(([k,name],i)=>({name,color:MEM_COLORS[i],points:(data[k]||[]).map(p=>({t:p.observed_at,v:p.metric_value}))}));const main=series[0].points.slice(-1)[0];const worst=main?Number(main.v):null;head.querySelector('span').innerHTML=worst==null?DC.chip('Sem leituras','neutral'):DC.chip(worst>=c.crit?'Crítico':worst>=c.warn?'Atenção':'Saudável',worst>=c.crit?'bad':worst>=c.warn?'warn':'ok');let empty='Sem leituras neste período. Clique em “Coletar ponto agora”.';if(c.vercel){const rt=r.data.runtime||{};const note=document.createElement('div');note.className='dc-note';note.textContent='Agora: '+Math.round((rt.rssBytes||0)/1048576)+' MB de RSS, heap '+Math.round((rt.heapUsedBytes||0)/1048576)+'/'+Math.round((rt.heapTotalBytes||0)/1048576)+' MB. A Vercel não expõe a memória das funções pela API; o percentual só aparece com DEV_FUNCTION_MEMORY_LIMIT_MB configurado. O histórico completo fica no Vercel Observability.';card.appendChild(note);empty='Sem percentual: configure DEV_FUNCTION_MEMORY_LIMIT_MB para acompanhar a tendência.'}DCChart.line(chart,{series,unit:'%',yMax:100,from,to,references:c.refs,label:c.titulo+' — uso em %',empty,legend:true})}}
+async function runGuardian(btn){
+ const r=await DC.action(btn,()=>DC.api('/api/infra-scan',{method:'POST',body:'{}'}),{success:'Verificação concluída.'});
+ if(r&&r.ok)await load();
+ return r;
+}
+async function runGuardianFromDrawer(){DC.closeDrawer();await runGuardian(null)}
+window.runGuardianFromDrawer=runGuardianFromDrawer;
+window.openIssue=openIssue;
+window.openService=openService;
+
+async function load(){
+ if(!await DC.guard())return;
+ const [r,h,rd]=await Promise.all([DC.api('/api/infra-overview'),DC.api('/api/health'),DC.api('/api/ready')]);
+ I=r.data||{};I.health=h;I.ready=rd;
+ const p=I.providers||{},sra=p.supabase,dev=p.devSupabase,cf=p.cloudflare,ve=p.vercel,rt=p.runtime,storage=p.storage,backups=p.backups,guardian=p.guardian;
+ visibleIssues=(I.signals||[]).filter(x=>!x.hidden&&(x.state==='warning'||x.state==='critical'));
+ const serviceStates=[
+  {key:'api',source:'api',ok:Boolean(h.ok&&rd.ok)},
+  {key:'supabase',source:'supabase',ok:Boolean(sra&&sra.ok)},
+  {key:'devSupabase',source:'dev_supabase',ok:Boolean(dev&&dev.ok)},
+  {key:'cloudflare',source:'cloudflare',ok:Boolean(cf&&cf.ok)},
+  {key:'vercel',source:'vercel',ok:Boolean(ve&&ve.ok)},
+  {key:'storage',source:'storage',ok:Boolean(storage&&storage.ok)},
+  {key:'backups',source:'backups',ok:Boolean(backups&&(backups.status==='healthy'||backups.status==='warning'))},
+  {key:'guardian',source:'guardian',ok:Boolean(guardian&&(guardian.status==='healthy'||guardian.status==='warning'))}
+ ];
+ const issueSources=new Set(visibleIssues.map(x=>x.source));
+ const providerFailures=serviceStates.filter(x=>!x.ok&&!issueSources.has(x.source)).length;
+ const totalProblems=visibleIssues.length+providerFailures;
+ const connected=serviceStates.filter(x=>x.ok).length;
+
+ DC.$('problemCount').textContent=totalProblems;
+ DC.$('connectedCount').textContent=connected+'/8';
+ DC.$('lastCheck').textContent=I.generatedAt?DC.relTime(I.generatedAt):'agora';
+ const overall=totalProblems===0?'healthy':visibleIssues.some(x=>x.state==='critical')||providerFailures?'critical':'warning';
+ DC.$('infraOverall').textContent=overall==='healthy'?'Tudo operacional':overall==='critical'?'Precisa de atenção':'Acompanhar';
+ DC.$('infraOverall').className=overall==='healthy'?'dc-ok-text':overall==='critical'?'dc-danger-text':'dc-warn-text';
+ DC.$('overallHelp').textContent=overall==='healthy'?'Nenhuma ação urgente detectada':'Veja a ação recomendada abaixo';
+
+ if(visibleIssues.length)DC.$('attentionList').innerHTML=visibleIssues.map(issueHtml).join('');
+ else if(providerFailures)DC.$('attentionList').innerHTML='<div class="dc-empty">Há conexão de provedor com falha. Use “Saúde dos serviços” abaixo para corrigir a conexão.</div>';
+ else DC.$('attentionList').innerHTML='<div class="dc-all-good"><i data-lucide="check-circle-2"></i><div><strong>Nenhum problema operacional agora</strong><p>O Guardian não encontrou sinais que exijam correção neste momento.</p></div></div>';
+
+ DC.$('services').innerHTML=
+  serviceRow('api','radio-tower','API Sra Luck','Health e readiness',{configured:true,ok:h.ok&&rd.ok},rd.ms!=null?rd.ms+' ms':'—')+
+  serviceRow('supabase','database','Supabase Sra Luck','Banco principal',sra,'RAM '+pct(sra&&sra.metrics&&sra.metrics.memory&&sra.metrics.memory.usagePercent))+
+  serviceRow('devSupabase','database-zap','Supabase Dev Console','Banco do painel',dev,'RAM '+pct(dev&&dev.metrics&&dev.metrics.memory&&dev.metrics.memory.usagePercent))+
+  serviceRow('storage','hard-drive','Storage Sra Luck','Carnês, comprovantes, fotos e vouchers',storage,(storage&&storage.checks||[]).filter(x=>x.existe&&x.acessivel&&x.privado===true).length+'/'+((storage&&storage.checks||[]).length||3)+' buckets')+
+  serviceRow('backups','archive-restore','Backup do banco','Última cópia do Supabase',backups,backups&&backups.ageHours!=null?backups.ageHours.toFixed(1)+' h':'—')+
+  serviceRow('guardian','radar','Guardian automático','Confirma que o monitor continua rodando',guardian,guardian&&guardian.ageHours!=null?guardian.ageHours.toFixed(1)+' h':'—')+
+  serviceRow('cloudflare','cloud','Cloudflare Worker','API e runtime principal',cf,'Erros '+num(cf&&cf.metrics&&cf.metrics.errors))+
+  serviceRow('vercel','triangle','Vercel','Hospedagem do Dev Console',ve,ve&&ve.latest&&(ve.latest.readyState||ve.latest.state)||'—');
+
+ if(totalProblems===0)DC.$('nextAction').innerHTML='<div class="dc-next-good"><i data-lucide="check-circle-2"></i><strong>Nada urgente para corrigir</strong><p>Deixe o monitoramento automático ativo. Se quiser uma leitura nova agora, use “Verificar agora”.</p></div>';
+ else if(visibleIssues.length){const c=explainSignal(visibleIssues[0]);DC.$('nextAction').innerHTML='<div class="dc-next-problem"><small>PRIORIDADE</small><strong>'+DC.esc(c.title)+'</strong><p>'+DC.esc(c.next)+'</p><button class="dc-btn primary" onclick="openIssue(0)">Resolver agora</button></div>'}
+ else DC.$('nextAction').innerHTML='<div class="dc-next-problem"><small>CONEXÃO</small><strong>Há um provedor sem resposta</strong><p>Abra a linha marcada como Falha e use o botão de correção para testar e abrir o provedor.</p><a class="dc-btn primary" href="conexoes.html">Testar conexões</a></div>';
+
+ await loadMemory();
+
+ renderTechnical(p,sra,dev,cf,ve,rt);
+ DC.setTopStatus(overall==='healthy'?'Infraestrutura operacional':overall==='critical'?'Ação necessária':'Acompanhar',overall==='healthy'?'ok':overall==='critical'?'bad':'warn');
+ window.lucide&&window.lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ DC.$('scanBtn').onclick=e=>runGuardian(e.currentTarget);
+ DC.$('collectPointBtn').onclick=e=>runGuardian(e.currentTarget);DC.$('memRange').querySelectorAll('button').forEach(b=>b.onclick=()=>{DC.$('memRange').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));memHours=Number(b.dataset.h);loadMemory()});let memW=innerWidth;window.addEventListener('resize',()=>{if(Math.abs(innerWidth-memW)>40){memW=innerWidth;loadMemory()}});
+ DC.$('refreshBtn').onclick=load;
+ load();
+ DC.poll(load,60000);
+});
+</script></body></html>
